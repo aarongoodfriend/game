@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://c24r8jo0lkras"]
+
+[ext_resource type="PackedScene" uid="uid://bhj44eoqvss1i" path="res://player.tscn" id="1_80nbo"]
+
+[node name="Game" type="Node2D"]
+position = Vector2(-1, 0)
+
+[node name="player" parent="." instance=ExtResource("1_80nbo")]
+position = Vector2(1, -12)
+
+[node name="Camera2D" type="Camera2D" parent="player"]
+position_smoothing_enabled = true
+
+[connection signal="draw" from="." to="player" method="_on_game_draw"]
